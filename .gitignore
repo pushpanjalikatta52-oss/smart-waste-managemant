@@ -1,0 +1,13 @@
+node_modules/
+dist/
+dist-ssr/
+
+.env
+.env.*
+!.env.example
+
+*.local
+*.log
+
+.vscode/
+.DS_Store
