@@ -13,7 +13,16 @@ const reportRoutes = require("./routes/reportRoutes");
 
 const app = express();
 
-app.use(cors());
+// CORS Configuration
+app.use(cors({
+    origin: [
+        "https://smart-waste-managemant-1.onrender.com"
+    ],
+    methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+    credentials: true
+}));
+
 app.use(express.json());
 
 // Connect MongoDB
@@ -30,6 +39,7 @@ app.get("/", (req, res) => {
     res.send("Smart Waste Management System Running");
 });
 
+// Server Port
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {

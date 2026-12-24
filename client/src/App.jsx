@@ -9,11 +9,9 @@ import {
   useNavigate
 } from "react-router-dom";
 import "./App.css";
+const apiOrigin = "https://smart-waste-backend-5mw6.onrender.com";
 
-const apiOrigin = (import.meta.env.VITE_API_URL || "http://localhost:5000")
-  .replace(/\/+$/, "");
-const API = `${apiOrigin.startsWith("http") ? apiOrigin : `https://${apiOrigin}`}/api`;
-
+const API = `${apiOrigin}/api`;
 function getUser() {
   try {
     return JSON.parse(localStorage.getItem("user"));
