@@ -1,4 +1,3 @@
-
 const dns = require("node:dns");
 dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
@@ -11,19 +10,19 @@ const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
 const reportRoutes = require("./routes/reportRoutes");
 
+const app = express();
+
+// Middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
 // CORS Configuration
 app.use(cors({
-    origin: [
-        "https://smart-waste-managemant-1.onrender.com"
-    ],
+    origin: "https://smart-waste-managemant-1.onrender.com",
     methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
     credentials: true
 }));
-
-app.use(express.json());
 
 // Connect MongoDB
 connectDB();
