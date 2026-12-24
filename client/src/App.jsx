@@ -36,10 +36,9 @@ async function apiRequest(path, options = {}) {
         ...options.headers
       }
     });
-  } catch {
-    throw new Error("Cannot connect to the server. Make sure the backend is running on http://localhost:5000.");
+} catch (err) {
+    throw new Error(`Cannot connect to the server at ${apiOrigin}.`);
   }
-
   let data;
   try {
     data = await response.json();
