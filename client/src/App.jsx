@@ -9,7 +9,11 @@ import {
   useNavigate
 } from "react-router-dom";
 import "./App.css";
-const apiOrigin = "https://smart-waste-backend-5mw6.onrender.com";
+
+const apiOrigin = "https://smart-waste-managemant-backend.onrender.com";
+
+const API = `${apiOrigin}/api`;
+
 
 const API = `${apiOrigin}/api`;
 function getUser() {
