@@ -12,7 +12,6 @@ import "./App.css";
 
 const apiOrigin = "https://smart-waste-managemant-backend.onrender.com";
 
-const API = `${apiOrigin}/api`;
 
 
 const API = `${apiOrigin}/api`;
