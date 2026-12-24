@@ -11,8 +11,8 @@ const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
 const reportRoutes = require("./routes/reportRoutes");
 
-const app = express();
-
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 // CORS Configuration
 app.use(cors({
     origin: [
